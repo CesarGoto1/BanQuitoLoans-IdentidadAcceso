@@ -1,0 +1,55 @@
+@base = http://localhost:8109
+
+### Iniciar sesión como cliente
+POST {{base}}/api/sesiones
+Content-Type: application/json
+
+{"cedula": "1721001400"}
+
+### Iniciar sesión como analista
+POST {{base}}/api/sesiones
+Content-Type: application/json
+
+{"cedula": "1799999901"}
+
+### Cédula no registrada (401)
+POST {{base}}/api/sesiones
+Content-Type: application/json
+
+{"cedula": "1111111111"}
+
+### Roles
+GET {{base}}/api/analista/roles
+X-Identificacion: 1799999901
+X-Rol: ANALISTA
+
+### Usuarios con rol CLIENTE
+GET {{base}}/api/analista/usuarios?rol=CLIENTE&page=0&size=10
+X-Identificacion: 1799999901
+X-Rol: ANALISTA
+
+### Un usuario
+GET {{base}}/api/analista/usuarios/1721001400
+X-Identificacion: 1799999901
+X-Rol: ANALISTA
+
+### Registrar usuario
+POST {{base}}/api/analista/usuarios
+X-Identificacion: 1799999901
+X-Rol: ANALISTA
+Content-Type: application/json
+
+{"cedula": "1712345678", "nombre": "Usuario de Prueba", "rol": "CLIENTE"}
+
+### Desactivar usuario
+PUT {{base}}/api/analista/usuarios/1712345678
+X-Identificacion: 1799999901
+X-Rol: ANALISTA
+Content-Type: application/json
+
+{"nombre": "Usuario de Prueba", "rol": "CLIENTE", "activo": false}
+
+### Cliente intentando administrar (403)
+GET {{base}}/api/analista/usuarios
+X-Identificacion: 1721001400
+X-Rol: CLIENTE
